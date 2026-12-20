@@ -24,6 +24,8 @@
 
 </div>
 
+> **想自己装一套？代码在 [Broken-Steel-Scavs/nana-core](https://github.com/Broken-Steel-Scavs/nana-core)** —— 一条命令起全套；不会用 GitHub 就把仓库 README 顶部的提示词复制给 AI 助手。
+
 > [English README](README_EN.md) · 中文文档
 
 ---
