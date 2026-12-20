@@ -24,7 +24,7 @@
 
 </div>
 
-> 中文文档 · [English README](README_EN.md)
+> [English README](README_EN.md) · 中文文档
 
 ---
 
