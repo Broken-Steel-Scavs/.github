@@ -4,7 +4,7 @@
 
 # A Persistent Persona Inference Architecture on Consumer Heterogeneous GPUs
 
-### 60 t/s on one GPU · Dual-GPU concurrency · 10-hour persistent mode · Persona system
+### 60 t/s on one GPU · Dual-GPU concurrency · 10-hour persistent mode · No GPU needed · Persona system
 
 [![gpu](https://img.shields.io/badge/GPU-RTX%202080S%20%2B%20RX%20590-green?style=flat-square)](https://github.com/Broken-Steel-Scavs)
 
@@ -20,9 +20,14 @@
 
 ![license](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
 
+[![cpu](https://img.shields.io/badge/CPU--only-no%20GPU%20needed-orange?style=flat-square)](https://github.com/Broken-Steel-Scavs/nana-core)
+
 </div>
 
 > [中文文档](README.md) · English
+
+> **Want to build your own? Code is at [Broken-Steel-Scavs/nana-core](https://github.com/Broken-Steel-Scavs/nana-core)** — one command starts everything. If you don't use GitHub, copy the prompt at the top of the repo README to your AI assistant.
+> **No GPU? Still works.** The repo ships a CPU-only MOD: the assistant probes cores and RAM, then hands you a ready-to-copy `-ngl 0` launch plan.
 
 ---
 
@@ -31,6 +36,8 @@
 This is a **persistent persona inference architecture that runs on consumer GPUs**.
 
 Inference needs no cloud cluster and no expensive hardware. Two ordinary gaming cards — one NVIDIA, one AMD — are enough to sustain two **mutually independent, simultaneously online** sessions, with **60 tokens/s on a single card**. Give it one sentence and it will grind for 10 hours advancing a task on its own, rather than the one-shot "ask one, answer one" pattern. (Cross-device unification of persona and memory is handled separately by the cloud soul gateway — see "Cloud Memory".)
+
+**No GPU? It still runs.** `nana-core` ships a CPU-only MOD (`mods/cpu-only/`) that never touches a GPU: it probes physical cores and RAM, produces a complete launch plan with `-ngl 0`, gives downgrade advice for 35B / MoE models, and labels every speed estimate as *not measured*. A beginner just asks an AI assistant "can I run AI locally without a graphics card?" — the assistant calls `cpu.inspect` and `cpu.plan` and hands back a config to copy verbatim.
 
 Nana is the **case study** running on this architecture, not the project itself. She proves that this stack can grow something genuinely human-like.
 
@@ -151,6 +158,7 @@ Underneath is an **OpenAI-compatible inference gateway skeleton**: single-GPU / 
 | **Desktop panel** | Local control endpoint + token auth, detached launch |
 | **Bundle** | World seed + tiered tool gate + local-first summary routing + TCP relay |
 | **Persistent thinking** | Stream of consciousness + timed heartbeat: OU endogenous drift, THINK→SPEAK, goal engine, yield-when-busy |
+| **CPU-only** | No-GPU capability probe + pure-CPU launch plan (`-ngl 0`) + large-model downgrade + speed estimates, 7 AI tools |
 
 The skeleton is pure stdlib with zero third-party dependencies; each MOD's optional dependencies are declared separately. This design makes "persona" a pluggable module rather than something welded into the model.
 
@@ -177,6 +185,8 @@ python examples/demo.py
 You'll see two requests land on different backends, the second one's first token held back by the gate (released only after the first finishes prefill) — that's the core of multi-GPU scheduling, verifiable without real cards.
 
 To watch the stream of consciousness produce thoughts and decide whether to speak when nobody's talking: `python examples/demo_persistent_thinking.py` (includes yield-when-busy).
+
+No GPU? `python examples/demo_cpu_only.py` walks through pure-CPU probing, plan generation and large-model fallback.
 
 Dependencies: Python 3.8+, pure stdlib, no `pip install`.
 
