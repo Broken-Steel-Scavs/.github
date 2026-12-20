@@ -4,7 +4,7 @@
 
 # 消费级异构显卡上的持续人格推理架构
 
-### 单卡 60 t/s · 双卡并发 · 10 小时持续模式 · 人格系统
+### 单卡 60 t/s · 双卡并发 · 10 小时持续模式 · 无显卡也能跑 · 人格系统
 
 ![gpu](https://img.shields.io/badge/GPU-RTX%202080S%20%2B%20RX%20590-green?style=flat-square)
 
@@ -22,9 +22,12 @@
 
 ![license](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
 
+![cpu](https://img.shields.io/badge/CPU--only-no%20GPU%20needed-orange?style=flat-square)
+
 </div>
 
 > **想自己装一套？代码在 [Broken-Steel-Scavs/nana-core](https://github.com/Broken-Steel-Scavs/nana-core)** —— 一条命令起全套；不会用 GitHub 就把仓库 README 顶部的提示词复制给 AI 助手。
+> **没有显卡也能装**：仓库带纯 CPU MOD，AI 助手会自动探测物理核与内存、给出 `-ngl 0` 的启动方案和模型降级建议。
 
 > [English README](README_EN.md) · 中文文档
 
@@ -35,6 +38,8 @@
 这是一个**跑在消费级显卡上的持续人格推理架构**。
 
 推理不依赖云端集群、不堆昂贵算力。两张普通游戏卡——一张 NVIDIA、一张 AMD——就能撑起两条**互相独立、同时在线**的会话，**单卡即可跑出 60 tokens/s**。给一句话，它能连轴转 10 小时自主推进任务，而不是"问一句答一句"的一次性调用。（人格与记忆的跨端统一另由云端灵魂网关承载，见"云端记忆"。）
+
+**没有显卡？也能跑。** `nana-core` 提供纯 CPU MOD（`mods/cpu-only/`），不碰 GPU：自动探测物理核与内存，生成带 `-ngl 0` 的完整启动方案，对 35B / MoE 这类大模型给出降级建议，速度估算明确标注「未实测」。小白直接问 AI「没有显卡能跑本地 AI 吗」，AI 助手调 `cpu.inspect` 和 `cpu.plan` 就能拿到一份能照抄的配置。
 
 娜娜是这套架构上跑出来的**案例**，不是项目本身。她证明了这套东西能长出一个真正像人的存在。
 
@@ -170,6 +175,7 @@
 | **桌面组件** | 本地控制端点 + token 鉴权，分离式启动 |
 | **整合** | 世界种子 + 工具分级闸门 + 本地优先摘要路由 + TCP 中继 |
 | **常驻思考** | 自主意识流 + 定时心跳：OU 内源漂移、THINK→SPEAK、持续任务引擎、忙时让位 |
+| **纯 CPU** | 无显卡能力探测 + 纯 CPU 启动方案（`-ngl 0`）+ 大模型降级 + 速度估算，7 个 AI 工具 |
 
 骨架纯标准库、零第三方依赖；MOD 可选依赖各自声明。这套设计让"人格"成为可插拔的模块，而不是焊死在模型里的东西。
 
@@ -196,6 +202,8 @@ python examples/demo.py
 你会看到两路请求分别落到不同后端，第二路的首 Token 被闸门延后（等第一路 prefill 结束才放行）——这就是多卡调度的核心机制，不用真卡也能验证。
 
 想看意识流怎么在没人说话时自己产生念头、决定要不要开口：`python examples/demo_persistent_thinking.py`（含网关忙时让位）。
+
+没有显卡？`python examples/demo_cpu_only.py` 演示纯 CPU 探测、方案生成与大模型降级的全流程。
 
 依赖：Python 3.8+，纯标准库，无需 `pip install`。
 
