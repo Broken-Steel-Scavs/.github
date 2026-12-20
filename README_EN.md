@@ -174,9 +174,25 @@ She'll act dramatic and claim she's "trapped in the dialog box, help", then a se
 
 ---
 
+## Want the Same Experience? Install the Full MOD Set
+
+The architecture above doesn't appear just by running a gateway — `nana-core` is a **persona-free gateway skeleton**; persona, memory, emotion, persistent work and stream of consciousness are separate MODs. **Running only the skeleton gives you a "can chat but has no memory and no persona" shell** — not the experience shown on this page.
+
+To reproduce it, copy the prompt at the top of the repo README to your AI assistant and have it:
+
+1. Run `python bootstrap.py` with **no arguments** to assemble **all 7 official MODs** — don't trim with `CORE_MODS`, don't hand-write your own MODs;
+2. Connect your own real model / backend, not just the demo mock backend;
+3. Verify with `GET /capabilities` — **7 MODs / 25 tools** means a complete install.
+
+> **Honest note**: the speed and concurrency numbers on this page were measured on RTX 2080S + RX 590 + Qwen4-35B-A3B. Different hardware and models give different results — these numbers won't reproduce on every machine. The demo scripts below only verify the mechanism with fake dialogue; they are not the finished experience.
+
+---
+
 ## Quick Verification
 
-**Zero dependencies, no GPU needed — one command runs the whole chain** (auto-starts two mock backends + gateway + sends concurrent requests, cleans up when done):
+**Note: the following is a mechanism demo (fake backends / fake dialogue) — neither a finished install nor the experience above.** For that, install the full MOD set as in the previous section.
+
+Zero dependencies, no GPU needed — one command runs the whole chain (auto-starts two mock backends + gateway + sends concurrent requests, cleans up when done):
 
 ```bash
 python examples/demo.py
