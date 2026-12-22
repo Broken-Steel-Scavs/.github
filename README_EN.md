@@ -180,9 +180,9 @@ The architecture above doesn't appear just by running a gateway — `nana-core` 
 
 To reproduce it, copy the prompt at the top of the repo README to your AI assistant and have it:
 
-1. Run `python bootstrap.py` with **no arguments** to assemble **all 7 official MODs** — don't trim with `CORE_MODS`, don't hand-write your own MODs;
+1. Run `python bootstrap.py` with **no arguments** to assemble **all 9 official MODs** — don't trim with `CORE_MODS`, don't hand-write your own MODs;
 2. Connect your own real model / backend, not just the demo mock backend;
-3. Verify with `GET /capabilities` — **7 MODs / 25 tools** means a complete install.
+3. Verify with `GET /capabilities` — **9 MODs / 74 tools** means a complete install.
 
 > **Honest note**: the speed and concurrency numbers on this page were measured on RTX 2080S + RX 590 + Qwen4-35B-A3B. Different hardware and models give different results — these numbers won't reproduce on every machine. The demo scripts below only verify the mechanism with fake dialogue; they are not the finished experience.
 
